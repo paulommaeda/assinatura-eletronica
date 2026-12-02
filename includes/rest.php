@@ -21,6 +21,13 @@ final class Rest {
         });
         $path = '/contracts/'.self::UUID;
         self::route($path,'GET',$admin,static fn($params)=>Contracts::summary(Store::contract($params['uuid'])));
+        self::route($path.'/invitation','GET',$admin,static function ($params) {
+            $c=Store::contract($params['uuid']);
+            Store::require(Contracts::isErpPdf($c)&&!$c->archived_at&&in_array(Contracts::effectiveStatus($c),['sent','viewed'],true),
+                'Convite de assinatura indisponível.',409);
+            return ['uuid'=>$c->uuid,'external_ref'=>$c->external_ref,'issued_sha256'=>$c->issued_hash,
+                'guardian_email'=>$c->guardian_email,'url'=>Contracts::link($c)];
+        });
         self::route($path.'/evidence','GET',$admin,static fn($params)=>Audit::evidence($params['uuid']));
         self::route($path.'/document/(?P<kind>issued|signed)','GET',$admin,static fn($params)=>self::pdf(
             Pdf::read(Store::contract($params['uuid']),$params['kind']),$params['uuid'],$params['kind']));
