@@ -147,3 +147,6 @@ Use o corpo HTTP original para calcular a assinatura. Para aplicar o resultado:
 | 404 | Confira o protocolo ou a referência. Para um documento final, consulte a situação antes de tentar baixá-lo. |
 | 409 | Verifique se a referência já identifica outra revisão ou se a operação é permitida no estado atual. |
 | 5xx ou timeout | Consulte a referência original e repita de forma idempotente quando necessário. |
+### Link individual do convite
+
+O ERP pode consultar **GET /contracts/{uuid}/invitation** com a credencial de gestor de contratos para obter o link individual, o UUID, a referência externa, o hash do PDF e o e-mail do signatário. A rota aceita contratos originados do ERP com convite aberto. Trate a URL como credencial individual e entregue-a somente ao responsável do contrato.
